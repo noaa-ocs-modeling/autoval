@@ -11,12 +11,12 @@ def waterlevel (field):
         description = 'Model Peak, meters.'
     elif 'plag' in field:
         description = 'Model Peak Lag, minutes.'
-    elif 'rval' in field:
-        description = 'R-Value, unitless.'
-    elif 'skil' in field:
-        description = 'Statistical Skill, unitless.'
-    elif 'vexp' in field:
-        description = 'Variance Explained, %.'
+    elif 'cc' in field:
+        description = 'Pearson correlation coefficient, unitless.'
+    elif 'wia' in field:
+        description = 'Willmott Index of Agreement, unitless.'
+    elif 'pbrnse' in field:
+        description = 'Positive part of the bias-removed Nash-Sutcliffe efficiency, unitless.'
     elif 'npts' in field:
         description = 'Number of points in the analysis.'
     return description

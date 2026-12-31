@@ -75,3 +75,18 @@ Updated V3.0.0  (Based on V3.0.0)      			          12/03/2025
 - Changed autoval/plot/waterlevel.py to plot timeseries using a flexible y-axis.
 - Changed autoval/plot/skill.py to show RMSE instead of RMSD.
 - Changed autoval/report/metricsDescription.py to show RMSE instead of RMSD.
+
+Updated V3.0.0  (Based on Updated V3.0.0)                          12/31/2026
+================================================================================
+- Updated the metrics to match csdllib (issue #20). Requires the version of
+  csdllib that returns the keys 'pbrnse', 'wia' and 'cc'.
+    - VEXP (%) is now PBRNSE (unitless), with a corrected formula.
+    - SKIL is now WIA, and RVAL is now CC.
+- Changed autoval/validate/waterlevel.py to map the renamed metrics, with a
+  range of 0 to 1 for PBRNSE.
+- Changed autoval/plot/skill.py to show WIA, CC and PBRNSE as one group with a
+  single "unitless" label.
+- Changed autoval/report/metricsDescription.py to describe the renamed metrics.
+- Updated the metrics in README.md and added references.
+- Archive the existing global statistics file when installing this version, so
+  that a new one is started with the new column names.

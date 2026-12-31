@@ -1142,8 +1142,8 @@ def waterLevel (cfg, path, tag):
             plt.skill.map (cfg, lon, lat, mtx, 'bias', [-1., 1.],     [-0.2, 0.2], tag)
             plt.skill.map (cfg, lon, lat, mtx, 'peak', [-1., 1.],     [-0.2, 0.2], tag)
             plt.skill.map (cfg, lon, lat, mtx, 'plag', [-360., 360.], [-30., 30.], tag)
-            plt.skill.map (cfg, lon, lat, mtx, 'skil', [0., 1.],      [0.8, 1.], tag)
-            plt.skill.map (cfg, lon, lat, mtx, 'rval', [0., 1.],      [0.8, 1.], tag)
-            plt.skill.map (cfg, lon, lat, mtx, 'vexp', [0., 100.],    [80., 100.], tag)
+            plt.skill.map (cfg, lon, lat, mtx, 'wia', [0., 1.],       [0.8, 1.], tag)
+            plt.skill.map (cfg, lon, lat, mtx, 'cc', [0., 1.],        [0.8, 1.], tag)
+            plt.skill.map (cfg, lon, lat, mtx, 'pbrnse', [0., 1.],    [0.8, 1.], tag)
             plt.skill.map (cfg, lon, lat, mtx, 'npts', [0., 1000.],   [240.,1000.], tag)
     return mtx, info, datespan, tag

@@ -58,7 +58,7 @@ def panel (cfg, metrics, refDates, nosid, info, tag):
     imgDir  = os.path.join( cfg['Analysis']['reportdir'], 
                             cfg['Analysis']['imgdir'])
 
-    fig, axs = plt.subplots(1,10,figsize=(5.5, 4.5))
+    fig, axs = plt.subplots(1,9,figsize=(5.5, 4.5))
     plt.style.use('seaborn-white')
     plt.suptitle(tag + ' ' + nosid + ' ' + info['name'] + ', ' + info['state'], fontsize=8)
 
@@ -82,20 +82,17 @@ def panel (cfg, metrics, refDates, nosid, info, tag):
     #blank
     pos = 5
     axs[pos] = subplot_blank(axs[pos])
-    #skil
+    #wia, cc and pbrnse share the y-axis label
+    #wia
     pos = 6
-    axs[pos] = subplot(axs[pos],metrics['skil'],'SKILL',[0, 1], [0.8,1])
+    axs[pos] = subplot(axs[pos],metrics['wia'],'WIA',[0, 1], [0.8,1])
     axs[pos].set_ylabel ('unitless')
-    #rval
+    #cc
     pos = 7
-    axs[pos] = subplot(axs[pos],metrics['rval'],'R-VAL',[0, 1], [0.8,1])
-    #blank
+    axs[pos] = subplot(axs[pos],metrics['cc'],'CC',[0, 1], [0.8,1])
+    #pbrnse
     pos = 8
-    axs[pos] = subplot_blank(axs[pos])
-    #varexp
-    pos = 9
-    axs[pos] = subplot(axs[pos],metrics['vexp'],'VAREXP',[0, 100], [80,100])
-    axs[pos].set_ylabel ('%')
+    axs[pos] = subplot(axs[pos],metrics['pbrnse'],'PBRNSE',[0, 1], [0.8,1])
     
     figFile = os.path.join( imgDir,     \
                             'skill.' + nosid + '.png')
