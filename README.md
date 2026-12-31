@@ -65,7 +65,7 @@ To download the Autoval package, follow these steps:
 
 - Autoval uses different performance metrics to assess the model's skill at any specific location. The performance metrics are listed below:
 
-    - RMSE (meters): Root Mean Square Error between the model and the observations.
+    - RMSE (meters): Root Mean Square Error between the model and the observations (Hess et al., 2003).
 
       $$\text{RMSE} = \sqrt{\frac{1}{N} \sum_{i=1}^{N} (M_i - D_i)^2}$$
     - PEAK (meters): Under/overestimation of the maximal water level.
@@ -74,18 +74,18 @@ To download the Autoval package, follow these steps:
     - PLAG (minutes): Time lag between the modeled and the observed peak in water level.
 
       $$\text{PLAG} = (t_{\text{peak}, M} - t_{\text{peak}, D}) \quad \text{(minutes)}$$
-    - BIAS (meters): Linear bias in the modeled water level.
+    - BIAS (meters): Linear bias in the modeled water level (Hess et al., 2003).
 
       $$\text{BIAS} = \bar{M} - \bar{D}$$
-    - VEXP (%): Variance explained, a measure of coherence between the model and the observations.
+    - PBRNSE (unitless): Positive part of the bias-removed Nash-Sutcliffe efficiency. This is the Nash-Sutcliffe efficiency (Nash and Sutcliffe, 1970) after removing the mean bias, with negative values set to 0. It ranges from 0 to 1 (best). The name PBRNSE is introduced here. It replaces VEXP, which used standard deviations instead of variances.
 
-      $$\text{VEXP} = \text{max} \left( 0, \min \left( 100 \cdot \frac{\sigma_D - \sigma_{D-M}}{\sigma_D}, 100 \right) \right) \quad $$
-    - SKIL (unitless): Statistical Skill of the model against the observations.
-      
-      $$\text{SKIL} = 1 - \frac{\sum_{i=1}^{N} (M_i - D_i)^2}{\sum_{i=1}^{N} \left(|M_i - \bar{D}| + |D_i - \bar{D}|\right)^2}$$
-    - RVAL (unitless): R-Value of the model against the observations.
-      
-      $$\text{RVAL} = \frac{\sum_{i=1}^{N} (D_i - \bar{D})(M_i - \bar{M})}{\sqrt{\sum_{i=1}^{N} (D_i - \bar{D})^2} \sqrt{\sum_{i=1}^{N} (M_i - \bar{M})^2}}$$
+      $$\text{PBRNSE} = \max \left( 0, 1 - \frac{\sigma_{D-M}^2}{\sigma_D^2} \right)$$
+    - WIA (unitless): Willmott Index of Agreement (Willmott, 1981). It ranges from 0 to 1 (best). Previously named SKIL.
+
+      $$\text{WIA} = 1 - \frac{\sum_{i=1}^{N} (M_i - D_i)^2}{\sum_{i=1}^{N} \left(|M_i - \bar{D}| + |D_i - \bar{D}|\right)^2}$$
+    - CC (unitless): Pearson correlation coefficient (Pearson, 1896). It ranges from -1 to 1 (best). Previously named RVAL.
+
+      $$\text{CC} = \frac{\sum_{i=1}^{N} (D_i - \bar{D})(M_i - \bar{M})}{\sqrt{\sum_{i=1}^{N} (D_i - \bar{D})^2} \sqrt{\sum_{i=1}^{N} (M_i - \bar{M})^2}}$$
       
     - NPTS (unitless): The number of 6-minute model/data pairs at the location that went into computing the above metrics.
     
@@ -100,6 +100,13 @@ To download the Autoval package, follow these steps:
   $N$: Total number of valid data pairs.
   
   $\sigma_X$: Standard deviation of $X$.
+
+**References:**
+
+- Hess, K.W., et al. (2003). NOS standards for evaluating operational nowcast and forecast hydrodynamic model systems. NOAA Technical Report NOS CS 17. https://repository.library.noaa.gov/view/noaa/2460
+- Nash, J.E. and Sutcliffe, J.V. (1970). River flow forecasting through conceptual models part I: A discussion of principles. Journal of Hydrology, 10(3), 282-290. https://doi.org/10.1016/0022-1694(70)90255-6
+- Pearson, K. (1896). Mathematical contributions to the theory of evolution. III. Regression, heredity, and panmixia. Philosophical Transactions of the Royal Society of London, Series A, 187, 253-318. https://doi.org/10.1098/rsta.1896.0007
+- Willmott, C.J. (1981). On the validation of models. Physical Geography, 2, 184-194. https://doi.org/10.1080/02723646.1981.10642213
 
 For more information, please refer to this [link](https://polar.ncep.noaa.gov/estofs/glo.htm).
 
